@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "decision": "send",
+  "prospect_safe": true,
+  "overall_score": 4.66,
+  "rubric": {
+    "brand_closeness": 4,
+    "visual_uplift": 4,
+    "mobile_usability": 4,
+    "information_hierarchy": 4,
+    "cta_clarity": 4,
+    "trust_credibility": 5,
+    "content_plausibility": 5,
+    "local_service_relevance": 5,
+    "section_consistency": 4,
+    "over_design_risk": 3,
+    "prospect_send_readiness": 4
+  },
+  "top_strengths": [
+    "Improved content depth and detail",
+    "Enhanced trust and credibility with certifications",
+    "Clear call-to-action elements",
+    "Strong local service relevance",
+    "Consistent section design"
+  ],
+  "issues": [
+    {
+      "id": "issue-1",
+      "page": "candidate",
+      "section": "main",
+      "severity": "minor",
+      "category": "over_design_risk",
+      "problem": "Potentially overwhelming amount of information on the homepage.",
+      "evidence": "Increased word count and numerous headings.",
+      "fix_instruction": "Consider simplifying or breaking up content into more digestible sections.",
+      "do_not_change": [
+        "certifications",
+        "contact information"
+      ],
+      "change_class": "revise"
+    }
+  ],
+  "change_classification_summary": {
+    "keep": [
+      "certifications",
+      "contact information"
+    ],
+    "ignore": [],
+    "revise": [
+      "homepage content density"
+    ]
+  },
+  "recommended_next_action": "Proceed with outreach using the redesigned site, highlighting the enhanced content and credibility.",
+  "revision_prompt_draft": "The redesigned site for Sparky G offers a comprehensive view of services and credentials, enhancing trust and local relevance. Consider simplifying the homepage content for better user engagement.",
+  "_reconciliation": {
+    "overridden": false,
+    "reasons": []
+  },
+  "_raw_model": {
+    "schema_version": "1.0",
+    "decision": "send",
+    "prospect_safe": true,
+    "overall_score": 4,
+    "rubric": {
+      "brand_closeness": 4,
+      "visual_uplift": 4,
+      "mobile_usability": 4,
+      "information_hierarchy": 4,
+      "cta_clarity": 4,
+      "trust_credibility": 5,
+      "content_plausibility": 5,
+      "local_service_relevance": 5,
+      "section_consistency": 4,
+      "over_design_risk": 3,
+      "prospect_send_readiness": 4
+    },
+    "top_strengths": [
+      "Improved content depth and detail",
+      "Enhanced trust and credibility with certifications",
+      "Clear call-to-action elements",
+      "Strong local service relevance",
+      "Consistent section design"
+    ],
+    "issues": [
+      {
+        "id": "issue-1",
+        "page": "candidate",
+        "section": "main",
+        "severity": "minor",
+        "category": "over_design_risk",
+        "problem": "Potentially overwhelming amount of information on the homepage.",
+        "evidence": "Increased word count and numerous headings.",
+        "fix_instruction": "Consider simplifying or breaking up content into more digestible sections.",
+        "do_not_change": [
+          "certifications",
+          "contact information"
+        ],
+        "change_class": "revise"
+      }
+    ],
+    "change_classification_summary": {
+      "keep": [
+        "certifications",
+        "contact information"
+      ],
+      "ignore": [],
+      "revise": [
+        "homepage content density"
+      ]
+    },
+    "recommended_next_action": "Proceed with outreach using the redesigned site, highlighting the enhanced content and credibility.",
+    "revision_prompt_draft": "The redesigned site for Sparky G offers a comprehensive view of services and credentials, enhancing trust and local relevance. Consider simplifying the homepage content for better user engagement."
+  }
+}

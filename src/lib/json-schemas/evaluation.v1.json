@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://goodsort.local/schemas/evaluation.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision",
+    "prospect_safe",
+    "overall_score",
+    "rubric",
+    "top_strengths",
+    "issues",
+    "change_classification_summary",
+    "recommended_next_action",
+    "revision_prompt_draft"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "decision": { "enum": ["send", "revise", "discard"] },
+    "prospect_safe": { "type": "boolean" },
+    "overall_score": { "type": "number", "minimum": 1, "maximum": 5 },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brand_closeness",
+        "visual_uplift",
+        "mobile_usability",
+        "information_hierarchy",
+        "cta_clarity",
+        "trust_credibility",
+        "content_plausibility",
+        "local_service_relevance",
+        "section_consistency",
+        "over_design_risk",
+        "prospect_send_readiness"
+      ],
+      "properties": {
+        "brand_closeness": { "$ref": "#/$defs/score1to5" },
+        "visual_uplift": { "$ref": "#/$defs/score1to5" },
+        "mobile_usability": { "$ref": "#/$defs/score1to5" },
+        "information_hierarchy": { "$ref": "#/$defs/score1to5" },
+        "cta_clarity": { "$ref": "#/$defs/score1to5" },
+        "trust_credibility": { "$ref": "#/$defs/score1to5" },
+        "content_plausibility": { "$ref": "#/$defs/score1to5" },
+        "local_service_relevance": { "$ref": "#/$defs/score1to5" },
+        "section_consistency": { "$ref": "#/$defs/score1to5" },
+        "over_design_risk": { "$ref": "#/$defs/score1to5" },
+        "prospect_send_readiness": { "$ref": "#/$defs/score1to5" }
+      }
+    },
+    "top_strengths": {
+      "type": "array",
+      "maxItems": 7,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    },
+    "change_classification_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keep", "ignore", "revise"],
+      "properties": {
+        "keep": { "type": "array", "items": { "type": "string" } },
+        "ignore": { "type": "array", "items": { "type": "string" } },
+        "revise": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "recommended_next_action": { "type": "string", "minLength": 1 },
+    "revision_prompt_draft": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "score1to5": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "page",
+        "section",
+        "severity",
+        "category",
+        "problem",
+        "evidence",
+        "fix_instruction",
+        "do_not_change",
+        "change_class"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+        "page": { "type": "string" },
+        "section": { "type": "string" },
+        "severity": { "enum": ["critical", "major", "minor"] },
+        "category": { "type": "string" },
+        "problem": { "type": "string" },
+        "evidence": { "type": "string" },
+        "fix_instruction": { "type": "string" },
+        "do_not_change": { "type": "array", "items": { "type": "string" } },
+        "change_class": { "enum": ["keep", "ignore", "revise"] }
+      }
+    }
+  }
+}

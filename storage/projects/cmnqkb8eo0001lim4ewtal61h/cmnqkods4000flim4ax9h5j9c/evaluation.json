@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "decision": "send",
+  "prospect_safe": true,
+  "overall_score": 4.56,
+  "rubric": {
+    "brand_closeness": 4,
+    "visual_uplift": 4,
+    "mobile_usability": 4,
+    "information_hierarchy": 4,
+    "cta_clarity": 4,
+    "trust_credibility": 5,
+    "content_plausibility": 4,
+    "local_service_relevance": 5,
+    "section_consistency": 4,
+    "over_design_risk": 3,
+    "prospect_send_readiness": 4
+  },
+  "top_strengths": [
+    "Improved trust and credibility with certifications",
+    "Clearer information hierarchy",
+    "Enhanced mobile usability",
+    "Broader range of services highlighted",
+    "Stronger visual design"
+  ],
+  "issues": [
+    {
+      "id": "issue-1",
+      "page": "candidate",
+      "section": "sec-candidate-3",
+      "severity": "minor",
+      "category": "design",
+      "problem": "Text alignment issues on mobile view.",
+      "evidence": "Text appears misaligned in the mobile screenshot.",
+      "fix_instruction": "Adjust CSS to ensure text alignment is consistent across devices.",
+      "do_not_change": [],
+      "change_class": "revise"
+    },
+    {
+      "id": "issue-2",
+      "page": "candidate",
+      "section": "sec-candidate-6",
+      "severity": "minor",
+      "category": "content",
+      "problem": "Repetitive headings for services.",
+      "evidence": "Multiple headings for similar services.",
+      "fix_instruction": "Consolidate similar service headings to reduce redundancy.",
+      "do_not_change": [],
+      "change_class": "revise"
+    }
+  ],
+  "change_classification_summary": {
+    "keep": [],
+    "ignore": [],
+    "revise": [
+      "issue-1",
+      "issue-2"
+    ]
+  },
+  "recommended_next_action": "Proceed with outreach using the redesigned site, addressing minor revisions.",
+  "revision_prompt_draft": "The redesigned site for Sparky G shows significant improvements in trust and credibility with the inclusion of certifications and clearer service offerings. However, minor text alignment issues on mobile and repetitive service headings should be addressed for optimal presentation.",
+  "_reconciliation": {
+    "overridden": false,
+    "reasons": []
+  },
+  "_raw_model": {
+    "schema_version": "1.0",
+    "decision": "send",
+    "prospect_safe": true,
+    "overall_score": 4,
+    "rubric": {
+      "brand_closeness": 4,
+      "visual_uplift": 4,
+      "mobile_usability": 4,
+      "information_hierarchy": 4,
+      "cta_clarity": 4,
+      "trust_credibility": 5,
+      "content_plausibility": 4,
+      "local_service_relevance": 5,
+      "section_consistency": 4,
+      "over_design_risk": 3,
+      "prospect_send_readiness": 4
+    },
+    "top_strengths": [
+      "Improved trust and credibility with certifications",
+      "Clearer information hierarchy",
+      "Enhanced mobile usability",
+      "Broader range of services highlighted",
+      "Stronger visual design"
+    ],
+    "issues": [
+      {
+        "id": "issue-1",
+        "page": "candidate",
+        "section": "sec-candidate-3",
+        "severity": "minor",
+        "category": "design",
+        "problem": "Text alignment issues on mobile view.",
+        "evidence": "Text appears misaligned in the mobile screenshot.",
+        "fix_instruction": "Adjust CSS to ensure text alignment is consistent across devices.",
+        "do_not_change": [],
+        "change_class": "revise"
+      },
+      {
+        "id": "issue-2",
+        "page": "candidate",
+        "section": "sec-candidate-6",
+        "severity": "minor",
+        "category": "content",
+        "problem": "Repetitive headings for services.",
+        "evidence": "Multiple headings for similar services.",
+        "fix_instruction": "Consolidate similar service headings to reduce redundancy.",
+        "do_not_change": [],
+        "change_class": "revise"
+      }
+    ],
+    "change_classification_summary": {
+      "keep": [],
+      "ignore": [],
+      "revise": [
+        "issue-1",
+        "issue-2"
+      ]
+    },
+    "recommended_next_action": "Proceed with outreach using the redesigned site, addressing minor revisions.",
+    "revision_prompt_draft": "The redesigned site for Sparky G shows significant improvements in trust and credibility with the inclusion of certifications and clearer service offerings. However, minor text alignment issues on mobile and repetitive service headings should be addressed for optimal presentation."
+  }
+}

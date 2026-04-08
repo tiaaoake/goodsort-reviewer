@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "decision": "send",
+  "prospect_safe": true,
+  "overall_score": 4.56,
+  "rubric": {
+    "brand_closeness": 4,
+    "visual_uplift": 4,
+    "mobile_usability": 4,
+    "information_hierarchy": 4,
+    "cta_clarity": 4,
+    "trust_credibility": 5,
+    "content_plausibility": 4,
+    "local_service_relevance": 5,
+    "section_consistency": 4,
+    "over_design_risk": 3,
+    "prospect_send_readiness": 4
+  },
+  "top_strengths": [
+    "Enhanced trust and credibility with certifications",
+    "Improved information hierarchy",
+    "Clear call-to-action buttons",
+    "Comprehensive service offerings",
+    "Strong local service relevance"
+  ],
+  "issues": [
+    {
+      "id": "issue-1",
+      "page": "candidate",
+      "section": "header",
+      "severity": "minor",
+      "category": "design",
+      "problem": "Overuse of green color might be overwhelming.",
+      "evidence": "Header and multiple sections heavily use green.",
+      "fix_instruction": "Consider using a more balanced color palette.",
+      "do_not_change": [
+        "logo"
+      ],
+      "change_class": "revise"
+    },
+    {
+      "id": "issue-2",
+      "page": "candidate",
+      "section": "footer",
+      "severity": "minor",
+      "category": "content",
+      "problem": "Footer content is dense and might be overlooked.",
+      "evidence": "Footer contains a lot of text and links.",
+      "fix_instruction": "Simplify footer content for better readability.",
+      "do_not_change": [
+        "contact information"
+      ],
+      "change_class": "revise"
+    }
+  ],
+  "change_classification_summary": {
+    "keep": [],
+    "ignore": [],
+    "revise": [
+      "issue-1",
+      "issue-2"
+    ]
+  },
+  "recommended_next_action": "Proceed with outreach using the redesigned site, highlighting the improvements in trust and service clarity.",
+  "revision_prompt_draft": "Consider revising the color scheme to reduce the overwhelming use of green and simplify the footer content for better readability.",
+  "_reconciliation": {
+    "overridden": false,
+    "reasons": []
+  },
+  "_raw_model": {
+    "schema_version": "1.0",
+    "decision": "send",
+    "prospect_safe": true,
+    "overall_score": 4,
+    "rubric": {
+      "brand_closeness": 4,
+      "visual_uplift": 4,
+      "mobile_usability": 4,
+      "information_hierarchy": 4,
+      "cta_clarity": 4,
+      "trust_credibility": 5,
+      "content_plausibility": 4,
+      "local_service_relevance": 5,
+      "section_consistency": 4,
+      "over_design_risk": 3,
+      "prospect_send_readiness": 4
+    },
+    "top_strengths": [
+      "Enhanced trust and credibility with certifications",
+      "Improved information hierarchy",
+      "Clear call-to-action buttons",
+      "Comprehensive service offerings",
+      "Strong local service relevance"
+    ],
+    "issues": [
+      {
+        "id": "issue-1",
+        "page": "candidate",
+        "section": "header",
+        "severity": "minor",
+        "category": "design",
+        "problem": "Overuse of green color might be overwhelming.",
+        "evidence": "Header and multiple sections heavily use green.",
+        "fix_instruction": "Consider using a more balanced color palette.",
+        "do_not_change": [
+          "logo"
+        ],
+        "change_class": "revise"
+      },
+      {
+        "id": "issue-2",
+        "page": "candidate",
+        "section": "footer",
+        "severity": "minor",
+        "category": "content",
+        "problem": "Footer content is dense and might be overlooked.",
+        "evidence": "Footer contains a lot of text and links.",
+        "fix_instruction": "Simplify footer content for better readability.",
+        "do_not_change": [
+          "contact information"
+        ],
+        "change_class": "revise"
+      }
+    ],
+    "change_classification_summary": {
+      "keep": [],
+      "ignore": [],
+      "revise": [
+        "issue-1",
+        "issue-2"
+      ]
+    },
+    "recommended_next_action": "Proceed with outreach using the redesigned site, highlighting the improvements in trust and service clarity.",
+    "revision_prompt_draft": "Consider revising the color scheme to reduce the overwhelming use of green and simplify the footer content for better readability."
+  }
+}

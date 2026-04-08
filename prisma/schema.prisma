@@ -1,0 +1,211 @@
+// Website Redesign Review Sidecar — v1 schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  draft
+  in_review
+  prospect_safe
+  sent
+  won
+  lost
+  discarded
+}
+
+enum RunDecision {
+  send
+  revise
+  discard
+}
+
+enum PipelineStatus {
+  pending
+  capturing
+  evaluating
+  complete
+  failed
+}
+
+enum ArtifactType {
+  desktop_screenshot_original
+  desktop_screenshot_candidate
+  mobile_screenshot_original
+  mobile_screenshot_candidate
+  html_snapshot_original
+  html_snapshot_candidate
+  section_map
+  extracted_text_original
+  extracted_text_candidate
+  diff_signals
+  evaluation_json
+}
+
+enum IssueSeverity {
+  critical
+  major
+  minor
+}
+
+enum IssueChangeClass {
+  keep
+  ignore
+  revise
+}
+
+enum PromptName {
+  master_prompt_a
+  evaluator_prompt
+  revision_template
+}
+
+enum RevisionPromptType {
+  auto_generated
+  edited_by_human
+}
+
+enum PromptInsightStatus {
+  new
+  reviewed
+  accepted
+  rejected
+}
+
+model Project {
+  id                             String         @id @default(cuid())
+  businessName                   String
+  originalUrl                    String
+  industry                       String?
+  location                       String?
+  packageTier                    String?
+  notes                          String?
+  status                         ProjectStatus  @default(draft)
+  /** Latest revision / candidate URL (updated each time a run is started) */
+  currentCandidateUrl            String?
+  defaultMasterPromptVersionId   String?
+  defaultMasterPromptVersion     PromptVersion? @relation("ProjectDefaultMaster", fields: [defaultMasterPromptVersionId], references: [id])
+  createdAt                      DateTime       @default(now())
+  updatedAt                      DateTime       @updatedAt
+  runs                           Run[]
+}
+
+model Run {
+  id                       String          @id @default(cuid())
+  projectId                String
+  project                  Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  runNumber                Int
+  masterPromptVersionId    String?
+  masterPromptVersion      PromptVersion?  @relation(fields: [masterPromptVersionId], references: [id])
+  candidateUrl             String
+  decision                 RunDecision?
+  prospectSafe             Boolean?
+  overallScore             Float?
+  pipelineStatus           PipelineStatus  @default(pending)
+  errorMessage             String?
+  reconciliationJson       String?
+  createdAt                DateTime        @default(now())
+  artifacts                Artifact[]
+  scorecard                Scorecard?
+  issues                   Issue[]
+  revisionPrompts          RevisionPrompt[]
+
+  @@unique([projectId, runNumber])
+  @@index([projectId])
+}
+
+model Artifact {
+  id           String       @id @default(cuid())
+  runId        String
+  run          Run          @relation(fields: [runId], references: [id], onDelete: Cascade)
+  type         ArtifactType
+  path         String
+  metadataJson String?
+  createdAt    DateTime     @default(now())
+
+  @@index([runId, type])
+}
+
+model Scorecard {
+  id                       String   @id @default(cuid())
+  runId                    String   @unique
+  run                      Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  brandCloseness           Int
+  visualUplift             Int
+  mobileUsability          Int
+  informationHierarchy     Int
+  ctaClarity               Int
+  trustCredibility         Int
+  contentPlausibility      Int
+  localServiceRelevance    Int
+  sectionConsistency       Int
+  overDesignRisk           Int
+  prospectSendReadiness    Int
+  overallScore             Float
+  weightsJson              String?
+}
+
+model Issue {
+  id                String            @id @default(cuid())
+  runId             String
+  run               Run               @relation(fields: [runId], references: [id], onDelete: Cascade)
+  issueKey          String
+  pageName          String
+  sectionName       String
+  severity          IssueSeverity
+  category          String
+  problem           String
+  evidence          String
+  fixInstruction    String
+  changeClass       IssueChangeClass?
+  doNotChangeJson   String
+  resolvedInRunId   String?
+  createdAt         DateTime          @default(now())
+
+  @@index([runId, severity])
+  @@index([issueKey])
+}
+
+model RevisionPrompt {
+  id             String              @id @default(cuid())
+  runId          String
+  run            Run                 @relation(fields: [runId], references: [id], onDelete: Cascade)
+  promptText     String
+  promptType     RevisionPromptType
+  usedInLovable  Boolean             @default(false)
+  notes          String?
+  createdAt      DateTime            @default(now())
+}
+
+model PromptVersion {
+  id            String       @id @default(cuid())
+  promptName    PromptName
+  versionLabel  String
+  promptText    String
+  active        Boolean      @default(false)
+  notes         String?
+  createdAt     DateTime     @default(now())
+  runs          Run[]
+  projectsDefault Project[]  @relation("ProjectDefaultMaster")
+  insights      PromptInsight[]
+
+  @@unique([promptName, versionLabel])
+  @@index([promptName, active])
+}
+
+model PromptInsight {
+  id                String               @id @default(cuid())
+  promptVersionId   String
+  promptVersion     PromptVersion        @relation(fields: [promptVersionId], references: [id], onDelete: Cascade)
+  issueCategory     String
+  frequency         Int
+  confidence        Float
+  suggestedChange   String
+  status            PromptInsightStatus  @default(new)
+  createdAt         DateTime             @default(now())
+}
